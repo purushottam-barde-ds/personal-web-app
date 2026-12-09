@@ -1,0 +1,8 @@
+# Private source material (originals, screenshots) - never publish
+Gallary/
+Linkedin screen shots/
+Portrait/
+
+node_modules/
+dist/
+*.log

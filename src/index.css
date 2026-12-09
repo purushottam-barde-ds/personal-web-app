@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* On black: slate 6.5:1, light slate 14:1, mint 15:1 (WCAG AA) */
+  --color-night: #000000;
+  --color-surface: #0a0a0a;
+  --color-slate: #8892b0;
+  --color-slate-light: #ccd6f6;
+  --color-mint: #64ffda;
+}
+
+@layer base {
+  html {
+    @apply bg-night text-slate font-sans antialiased;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    @apply bg-mint/30 text-slate-light;
+  }
+
+  .Typewriter {
+    display: inline;
+  }
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
