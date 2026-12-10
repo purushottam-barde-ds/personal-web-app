@@ -22,9 +22,41 @@ export const profile: Profile = {
     linkedin: 'https://www.linkedin.com/in/purushottam-barde-9687b51aa',
     youtube: 'https://www.youtube.com/@Purushottam_Barde',
   },
+  googleMapsUrl:
+    'https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d471.0369934966871!2d77.292181!3d19.182272!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1796912940082!5m2!1sen!2sin',
+  contactEmail: 'purushottambarde84@gmail.com',
   hometown: { city: 'Nanded', state: 'Maharashtra' },
   dateOfBirth: '1997-10-17',
   contactPhone: { name: 'Purushottam Barde', display: '+91 95520 68704', tel: '+919552068704' },
+
+  experience: [
+    {
+      title: 'Senior Data Scientist (Gen AI)',
+      employer: 'Wolters Kluwer',
+      logo: { src: 'images/logo-wolters-kluwer.svg', alt: 'Wolters Kluwer logo', width: 161, height: 26 },
+      dates: 'May 2026 - Present',
+      location: 'Pune, India',
+    },
+    {
+      title: 'Assistant Manager (Generative AI)',
+      employer: 'VOIS',
+      logo: { src: 'images/logo-vois.png', alt: 'VOIS logo', width: 325, height: 119 },
+      dates: '2024 - Apr 2026',
+      location: 'Pune, India',
+    },
+    {
+      title: 'Data Scientist',
+      employer: 'Cybage Software',
+      logo: { src: 'images/logo-cybage.webp', alt: 'Cybage Software logo', width: 257, height: 57 },
+      dates: '2020 - 2024',
+      location: 'Pune, India',
+    },
+    {
+      title: 'Career Break',
+      dates: 'Apr 2019 - Oct 2020',
+      description: 'Prepared for the UPSC Civil Services Examination.',
+    },
+  ],
 
   projects: [
     {
@@ -62,6 +94,7 @@ export const profile: Profile = {
         'Worked closely with data engineers, domain experts, and business analysts',
       ],
       technologies: ['Python'],
+      skills: ['Machine Learning', 'Predictive Modeling', 'Risk Modeling', 'SME Collaboration'],
     },
   ],
 

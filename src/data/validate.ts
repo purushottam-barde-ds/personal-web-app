@@ -35,6 +35,22 @@ export function validateProfile(profile: Profile): string[] {
     }
   }
 
+  if (profile.googleMapsUrl !== undefined) {
+    let url: URL | undefined
+    try {
+      url = new URL(profile.googleMapsUrl)
+    } catch {
+      errors.push(`googleMapsUrl is not a valid URL: ${profile.googleMapsUrl}`)
+    }
+    if (url && (url.protocol !== 'https:' || url.hostname !== 'www.google.com' || !url.pathname.startsWith('/maps/'))) {
+      errors.push(`googleMapsUrl must use https://www.google.com/maps/: ${profile.googleMapsUrl}`)
+    }
+  }
+
+  if (profile.contactEmail !== undefined && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.contactEmail)) {
+    errors.push(`contactEmail must be a valid email address: ${profile.contactEmail}`)
+  }
+
   if (profile.dateOfBirth !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(profile.dateOfBirth)) {
     errors.push(`dateOfBirth must be in YYYY-MM-DD format: ${profile.dateOfBirth}`)
   }

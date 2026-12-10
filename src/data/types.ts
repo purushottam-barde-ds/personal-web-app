@@ -35,6 +35,7 @@ export interface Project {
   description: string
   contributions: string[]
   technologies?: string[]
+  skills?: string[]
   link?: string
 }
 
@@ -51,6 +52,15 @@ export interface SkillGroup {
 export interface Education {
   qualification: string
   year: number
+}
+
+export interface ExperienceEntry {
+  title: string
+  dates: string
+  employer?: string
+  logo?: ImageAsset
+  location?: string
+  description?: string
 }
 
 export interface ContactPhone {
@@ -72,6 +82,8 @@ export interface Profile {
     linkedin?: string
     youtube?: string
   }
+  googleMapsUrl?: string
+  contactEmail?: string
   hometown?: {
     city: string
     state: string
@@ -79,6 +91,7 @@ export interface Profile {
   /** ISO date, YYYY-MM-DD */
   dateOfBirth?: string
   contactPhone?: ContactPhone
+  experience?: ExperienceEntry[]
   projects?: Project[]
   skills?: SkillGroup[]
   education?: Education[]

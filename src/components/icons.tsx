@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import {
   siDocker,
   siFastapi,
+  siGmail,
   siGithub,
   siGoogle,
   siGooglecloud,
@@ -84,6 +85,10 @@ export function SkillIcon({ icon, className = 'size-4' }: { icon: IconKey; class
 
 export function YouTubeIcon({ className }: { className?: string }) {
   return <BrandSvg icon={siYoutube} className={className} color="currentColor" />
+}
+
+export function GmailIcon({ className }: { className?: string }): ReactNode {
+  return <BrandSvg icon={siGmail} className={className} color="currentColor" />
 }
 
 // The LinkedIn logo is not in simple-icons, so a plain "in" badge is drawn here.

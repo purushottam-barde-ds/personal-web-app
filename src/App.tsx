@@ -2,6 +2,7 @@ import { useReducedMotion } from 'motion/react'
 import { profile } from './data/profile.ts'
 import { Hero } from './components/Hero.tsx'
 import { About } from './components/About.tsx'
+import { Experience } from './components/Experience.tsx'
 import { Projects } from './components/Projects.tsx'
 import { Skills } from './components/Skills.tsx'
 import { Education } from './components/Education.tsx'
@@ -14,6 +15,7 @@ import { Starfield } from './components/Starfield.tsx'
 
 const candidates = [
   { id: 'about', label: 'About', show: true },
+  { id: 'experience', label: 'Experience', show: !!profile.experience?.length },
   { id: 'projects', label: 'Projects', show: !!profile.projects?.length },
   { id: 'skills', label: 'Skills', show: !!profile.skills?.length },
   { id: 'education', label: 'Education', show: !!profile.education?.length },
@@ -26,7 +28,13 @@ const candidates = [
   {
     id: 'contact',
     label: 'Contact Me',
-    show: !!(profile.contactPhone || profile.social?.linkedin || profile.social?.youtube),
+    show: !!(
+      profile.contactPhone ||
+      profile.social?.linkedin ||
+      profile.social?.youtube ||
+      profile.googleMapsUrl ||
+      profile.contactEmail
+    ),
   },
 ]
 
@@ -36,8 +44,26 @@ const navItems: NavItem[] = candidates
 
 const numberOf = (id: string) => navItems.find((item) => item.id === id)?.number ?? ''
 
+function MapView({ url }: { url: string }) {
+  return (
+    <main className="fixed inset-0 z-50 bg-night">
+      <iframe
+        src={url}
+        title="Google Maps location"
+        allowFullScreen
+        loading="eager"
+        referrerPolicy="strict-origin-when-cross-origin"
+        className="h-dvh w-full border-0"
+      />
+    </main>
+  )
+}
+
 export default function App() {
   const reduce = useReducedMotion()
+  const isMapView = new URLSearchParams(window.location.search).get('view') === 'map'
+
+  if (isMapView && profile.googleMapsUrl) return <MapView url={profile.googleMapsUrl} />
 
   return (
     <>
@@ -48,6 +74,7 @@ export default function App() {
         <main>
           <Hero profile={profile} hasProjects={!!numberOf('projects')} />
           <About profile={profile} number={numberOf('about')} />
+          <Experience entries={profile.experience} number={numberOf('experience')} />
           <Projects projects={profile.projects} number={numberOf('projects')} />
           <Skills groups={profile.skills} number={numberOf('skills')} />
           <Education entries={profile.education} number={numberOf('education')} />
@@ -61,10 +88,10 @@ export default function App() {
         </main>
         <footer className="flex flex-col items-center gap-4 border-t border-slate/20 py-10 text-center font-mono text-xs text-slate">
           <p>
-            {profile.city}, {profile.country}
+            © {new Date().getFullYear()} {profile.name}
           </p>
           <p>
-            © {new Date().getFullYear()} {profile.name}
+            {profile.city}, {profile.country}
           </p>
         </footer>
       </div>
