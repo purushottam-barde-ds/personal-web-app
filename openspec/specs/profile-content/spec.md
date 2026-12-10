@@ -44,7 +44,7 @@ The profile content and the published page SHALL NOT include a street address, p
 
 #### Scenario: Contact values rendered
 - **WHEN** the page renders the Contact Me section
-- **THEN** it shows Purushottam Barde and +91 95520 68704, and all call links target tel:+919552068704
+- **THEN** it does not show the contact name or display number as visible text, and its Call icon targets tel:+919552068704
 
 ### Requirement: Employers not named
 The profile content and the published page SHALL NOT name any current or past employer or client organisation.
