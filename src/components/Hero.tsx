@@ -4,9 +4,9 @@ import { MapPin, Quote } from 'lucide-react'
 import type { Profile } from '../data/types.ts'
 import { HeroParticles } from './HeroParticles.tsx'
 
-export function Hero({ profile, hasProjects }: { profile: Profile; hasProjects: boolean }) {
+export function Hero({ profile }: { profile: Profile }) {
   const reduce = useReducedMotion()
-  const { name, designation, city, country, quote, portrait, social } = profile
+  const { name, designation, city, country, quote, portrait } = profile
 
   return (
     <section id="top" aria-label="Introduction" className="relative flex min-h-[100svh] items-center pt-24 pb-12">
@@ -47,27 +47,6 @@ export function Hero({ profile, hasProjects }: { profile: Profile; hasProjects: 
               <p className="text-lg text-slate-light italic">{quote}</p>
             </blockquote>
           )}
-          <div className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
-            {hasProjects && (
-              <a
-                href="#projects"
-                className="rounded-md bg-mint px-6 py-3 font-mono text-sm font-semibold text-night transition-colors hover:bg-mint/85"
-              >
-                View Projects
-              </a>
-            )}
-            {social?.linkedin && (
-              <a
-                href={social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-md border border-mint px-6 py-3 font-mono text-sm text-mint transition-colors hover:bg-mint/10"
-              >
-                Connect on LinkedIn
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            )}
-          </div>
         </div>
         {portrait && (
           <div className="relative shrink-0">
