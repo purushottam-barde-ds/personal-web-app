@@ -72,7 +72,7 @@ export default function App() {
       <Navbar items={navItems} />
       <div className="relative z-10 mx-auto max-w-5xl px-5 sm:px-8 md:px-20 lg:px-24">
         <main>
-          <Hero profile={profile} hasProjects={!!numberOf('projects')} />
+          <Hero profile={profile} />
           <About profile={profile} number={numberOf('about')} />
           <Experience entries={profile.experience} number={numberOf('experience')} />
           <Projects projects={profile.projects} number={numberOf('projects')} />
@@ -95,7 +95,7 @@ export default function App() {
           </p>
         </footer>
       </div>
-      <SideRail social={profile.social} />
+      <SideRail profile={profile} />
     </>
   )
 }

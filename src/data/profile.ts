@@ -150,8 +150,8 @@ export const profile: Profile = {
     { qualification: 'Bachelor of Engineering, Mechanical Engineering', year: 2019 },
   ],
 
-  professionalInterests: ['Generative AI and agentic AI', 'Data storytelling'],
-  personalInterests: ['Reading books', 'Listening to podcasts', 'Cycling', 'Running'],
+  professionalInterests: ['Generative AI and Agentic AI', 'Data storytelling', 'Learning new skills'],
+  personalInterests: ['Reading books', 'Listening to Podcasts', 'Traveling', 'Gym', 'Cycling', 'Running'],
 
   gallery: [
     {
